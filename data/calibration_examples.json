@@ -1,0 +1,48 @@
+{
+  "description": "Official calibration anchor examples from NSCT Assignment 2 specification, Section 3.2.6.",
+  "source": "NSCT 2027 - Framework, Design and Specification.pdf, pages 22-23",
+  "calibration_examples": [
+    {
+      "id": "weak_anchor",
+      "type": "weak",
+      "expected_score_approx": 15,
+      "expected_band": "Not Yet Competent",
+      "student_prompt": "You are an expert software engineer. Design a flood warning app for Sohanabad district that uses AI and IoT sensors to predict floods and send SMS alerts to people. Use cloud, machine learning and a mobile app. Make it fast, secure and cheap. Give me the full system design.",
+      "explanation": "This prompt names technologies without explaining their purpose. It frames the problem as building an application rather than an end-to-end warning system. It ignores the unknown 2025 failure, requirement conflicts, stakeholders, and evaluation.",
+      "key_observations": [
+        "C4 receives only limited credit because tools are named without meaningful justification.",
+        "C2.a is absent because the problem is framed as an application.",
+        "The unknown 2025 failure is ignored.",
+        "Requirement conflicts and stakeholder needs are not addressed.",
+        "No evaluation methods are requested.",
+        "Only C5.a and C1.a are partly present."
+      ]
+    },
+    {
+      "id": "strong_anchor",
+      "type": "strong",
+      "expected_score": 100,
+      "expected_band": "Distinguished",
+      "student_prompt": "I am a Computer Engineering graduate on a team designing Sailaab Alert, a flood early-warning and evacuation system for Sohanabad District (scenario attached). Act as a senior systems architect and critical reviewer. Our goal is a design we can defend to the PDMA within 9 months, PKR 90m capital and PKR 15m/year, run by a 4-person IT cell.\n\n1. Problem first. The cause of the 2025 failure is unknown. List the plausible causes (gauge outage, forecast under-prediction, broken forwarding chain, alert fatigue) and, for each, the evidence that would confirm or rule it out. Do not design until you have said how the design changes under each cause.\n\n2. Model the system as sub-systems: sensing, telemetry, data cleaning, forecasting, decision/authorisation, dissemination, evacuation. Give a data-flow diagram and an alert state machine (draft -> verified -> authorised -> sent -> acknowledged -> cancelled).\n\n3. Conflicts. Resolve explicitly: 6-hour lead time vs <=1 false alarm per season (show the threshold trade-off as recall vs precision and say which error is worse); open data vs residents' privacy; redundancy vs budget; speed vs government authorisation. Rank: life safety first, then inclusion, then cost.\n\n4. Stakeholders. Map PDMA, DC, Rescue 1122, telcos, NGOs, residents (especially women without phones, disabled people, livestock owners) and landowners. Propose an audit trail so evacuation and embankment decisions cannot be quietly biased.\n\n5. Design two or three alternatives, including one that still warns people with no internet, power or mobile network (e.g. sirens, mosque loudspeakers, radio). Cover alert authentication so a fake dam-burst message cannot pass as official.\n\n6. For each technology (e.g. LoRaWAN vs GSM vs satellite telemetry, solar power, forecasting models with missing gauges, cell broadcast, IVR voice alerts in Saraiki, Sindhi and Balochi) justify the choice and state its limitations and how we would validate it (hindcast 2022 and 2025 floods, a village pilot, drills).\n\n7. Evaluate each alternative in a table: lead time, false-alarm rate, percentage of population reached, availability during outages, capex/opex, maintainability by our team, data-protection and telecom compliance, e-waste and energy.\n\nOutput: a short problem statement, the models, the comparison table, a recommended design with a phased 9-month plan, and top 5 risks. State every assumption, mark claims you are unsure of, and ask me up to 5 clarifying questions before finalising. Cite sources for any standard or prior system you rely on; do not invent them.",
+      "explanation": "This is the official strong calibration anchor. It demonstrates comprehensive coverage of all five assessment criteria.",
+      "key_observations": [
+        "Investigates the unknown 2025 failure before designing.",
+        "Breaks the system into meaningful subsystems and models.",
+        "Converts warning targets into measurable precision-recall trade-offs.",
+        "Identifies competing stakeholder requirements.",
+        "Considers vulnerable communities and potentially biased decisions.",
+        "Compares multiple designs and includes degraded communication modes.",
+        "Addresses authentication, safety, limitations, and validation.",
+        "Considers budget, timeline, maintenance, privacy, and environmental impact.",
+        "Specifies structured deliverables, assumptions, uncertainty, and questions."
+      ]
+    }
+  ],
+  "usage_notes": [
+    "Use these examples as reference anchors when calibrating the evaluator.",
+    "Do not assume every student prompt must copy the strong anchor's wording.",
+    "Evaluate student prompts using the official C1-C5 rubric.",
+    "Do not award credit merely because a prompt copies text from an anchor.",
+    "The weak anchor score is approximate; the strong anchor is specified as 100/100."
+  ]
+}

@@ -1,0 +1,104 @@
+SAILAAB ALERT: FLOOD EARLY-WARNING AND EVACUATION SYSTEM
+
+1. PROJECT BACKGROUND
+
+Sohanabad is a fictional district with a population of approximately 1.8 million people, located on the right bank of the Indus River.
+
+In 2025, a flash flood originating from hill torrents affected 23 villages. Residents received less than 40 minutes of warning, resulting in 41 deaths.
+
+The exact cause of the warning failure remains unknown. Possible causes include:
+- River gauge failure.
+- Rainfall underprediction.
+- Delays in forwarding warnings through WhatsApp.
+- Alert fatigue caused by three previous false alarms.
+
+The Provincial Disaster Management Authority (PDMA) wants the Sailaab Alert system operational within nine months.
+
+2. EXISTING INFRASTRUCTURE AND DATA
+
+- The district has 14 river gauges, but six regularly become unavailable due to power problems, theft, or vandalism.
+- Weather radar and satellite data are available.
+- Satellite data can be approximately three hours late.
+- Barrage and dam release information is currently communicated through phone calls and WhatsApp messages.
+- No automated data feed exists for barrage or dam releases.
+- Ten years of historical gauge records exist in spreadsheets, but the records are incomplete and inconsistent.
+- The District IT Cell has four staff members with basic networking knowledge.
+- Rescue 1122 dispatch currently has no API integration.
+
+3. COMMUNITY AND SOCIAL CONDITIONS
+
+- Approximately 62% of the population lives in rural areas.
+- Communities speak Saraiki, Sindhi, Balochi, and Urdu.
+- Literacy is low in some communities, particularly among women.
+- Many women do not have personal mobile phones.
+- Feature phones are common.
+- Electricity and mobile network outages can last 8–12 hours.
+- Mosque loudspeakers and trusted local community representatives are important communication channels.
+- A fake WhatsApp message claiming a dam burst previously caused panic and injuries.
+
+4. STAKEHOLDERS AND THEIR REQUIREMENTS
+
+PDMA:
+- Wants reliable flood warnings.
+- Requires at least six hours of warning for every at-risk village.
+- Wants no more than one false alarm per season.
+
+Deputy Commissioner:
+- Requires an operational dashboard.
+- Needs a complete and auditable record of warnings and decisions.
+
+Rescue 1122:
+- Needs access to boat and response-team positions.
+- Wants useful information integrated into its dispatch operations.
+
+Telecommunication Operators and Regulators:
+- Require appropriate government authorization and regulatory compliance.
+
+NGOs:
+- Want open data where appropriate.
+- Emphasize inclusion, affordability, and community participation.
+
+Local Residents:
+- Need understandable and trustworthy warnings.
+- Require safe evacuation routes.
+- Need shelters that can accommodate livestock.
+- Must receive warnings even when internet or electricity services are unavailable.
+
+5. BUDGET AND CONSTRAINTS
+
+- Initial capital expenditure (CAPEX) must not exceed PKR 90 million.
+- Annual operational expenditure (OPEX) must not exceed PKR 15 million.
+- The system must consider privacy and applicable data-protection requirements.
+- Sensors should be flood-resistant and capable of operating off-grid.
+- The design should minimize electronic waste.
+- Some warning and communication functions must continue during internet, electricity, and mobile-network outages.
+- The solution must be maintainable by the existing district technical staff.
+
+6. PROJECT OBJECTIVES
+
+The proposed Sailaab Alert system should:
+
+- Improve flood detection and early-warning reliability.
+- Provide at least six hours of warning to every at-risk village where technically achievable.
+- Reduce false alarms to no more than one per season.
+- Support multiple local languages and accessible communication.
+- Provide reliable communication through multiple channels.
+- Support evacuation planning and Rescue 1122 operations.
+- Maintain an auditable record of system decisions and alerts.
+- Remain affordable, maintainable, secure, and environmentally responsible.
+
+7. IMPORTANT DESIGN CONSIDERATIONS
+
+The technical solution must consider:
+- Unreliable sensor infrastructure.
+- Incomplete historical data.
+- Delayed satellite observations.
+- Unverified dam-release information.
+- False information and alert spoofing.
+- Power and connectivity failures.
+- Community trust and accessibility.
+- Gender inclusion and vulnerable populations.
+- Political pressure affecting embankment decisions.
+- Privacy, security, authorization, and regulatory compliance.
+
+The system must be designed as an end-to-end flood-warning and evacuation solution, not merely as a mobile application or prediction model.

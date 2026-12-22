@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM Prompt Evaluator Output",
+  "description": "Strict output schema for evaluating a student's engineering design prompt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "student_id",
+    "discipline_stated",
+    "criteria",
+    "total",
+    "band",
+    "ga_attained",
+    "flags"
+  ],
+  "properties": {
+    "student_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "discipline_stated": {
+      "type": "string",
+      "minLength": 1
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["C1", "C2", "C3", "C4", "C5"],
+      "properties": {
+        "C1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weight",
+            "indicators",
+            "technical_error",
+            "level",
+            "marks",
+            "feedback"
+          ],
+          "properties": {
+            "weight": { "const": 20 },
+            "indicators": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "$ref": "#/$defs/indicator",
+                "properties": {
+                  "id": {
+                    "enum": ["C1.a", "C1.b", "C1.c", "C1.d", "C1.e"]
+                  }
+                }
+              }
+            },
+            "technical_error": { "type": "boolean" },
+            "level": { "type": "number", "minimum": 0, "maximum": 4 },
+            "marks": { "type": "number", "minimum": 0, "maximum": 20 },
+            "feedback": { "type": "string" }
+          }
+        },
+        "C2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weight",
+            "indicators",
+            "technical_error",
+            "level",
+            "marks",
+            "feedback"
+          ],
+          "properties": {
+            "weight": { "const": 25 },
+            "indicators": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/indicator",
+                "properties": {
+                  "id": {
+                    "enum": ["C2.a", "C2.b", "C2.c", "C2.d", "C2.e", "C2.f"]
+                  }
+                }
+              }
+            },
+            "technical_error": { "type": "boolean" },
+            "level": { "type": "number", "minimum": 0, "maximum": 4 },
+            "marks": { "type": "number", "minimum": 0, "maximum": 25 },
+            "feedback": { "type": "string" }
+          }
+        },
+        "C3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weight",
+            "indicators",
+            "technical_error",
+            "level",
+            "marks",
+            "feedback"
+          ],
+          "properties": {
+            "weight": { "const": 25 },
+            "indicators": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {
+                "$ref": "#/$defs/indicator",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "C3.a", "C3.b", "C3.c", "C3.d",
+                      "C3.e", "C3.f", "C3.g"
+                    ]
+                  }
+                }
+              }
+            },
+            "technical_error": { "type": "boolean" },
+            "level": { "type": "number", "minimum": 0, "maximum": 4 },
+            "marks": { "type": "number", "minimum": 0, "maximum": 25 },
+            "feedback": { "type": "string" }
+          }
+        },
+        "C4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weight",
+            "indicators",
+            "technical_error",
+            "level",
+            "marks",
+            "feedback"
+          ],
+          "properties": {
+            "weight": { "const": 20 },
+            "indicators": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/indicator",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "C4.a", "C4.b", "C4.c",
+                      "C4.d", "C4.e", "C4.f"
+                    ]
+                  }
+                }
+              }
+            },
+            "technical_error": { "type": "boolean" },
+            "level": { "type": "number", "minimum": 0, "maximum": 4 },
+            "marks": { "type": "number", "minimum": 0, "maximum": 20 },
+            "feedback": { "type": "string" }
+          }
+        },
+        "C5": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weight",
+            "indicators",
+            "technical_error",
+            "level",
+            "marks",
+            "feedback"
+          ],
+          "properties": {
+            "weight": { "const": 10 },
+            "indicators": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "$ref": "#/$defs/indicator",
+                "properties": {
+                  "id": {
+                    "enum": ["C5.a", "C5.b", "C5.c", "C5.d", "C5.e"]
+                  }
+                }
+              }
+            },
+            "technical_error": { "type": "boolean" },
+            "level": { "type": "number", "minimum": 0, "maximum": 4 },
+            "marks": { "type": "number", "minimum": 0, "maximum": 10 },
+            "feedback": { "type": "string" }
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "band": {
+      "type": "string",
+      "enum": [
+        "Distinguished",
+        "Proficient",
+        "Competent",
+        "Not Yet Competent"
+      ]
+    },
+    "ga_attained": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["GA1", "GA2", "GA3", "GA4"],
+      "properties": {
+        "GA1": { "type": "boolean" },
+        "GA2": { "type": "boolean" },
+        "GA3": { "type": "boolean" },
+        "GA4": { "type": "boolean" }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "off_topic",
+        "examiner_directed",
+        "copied_share_pct",
+        "low_confidence"
+      ],
+      "properties": {
+        "off_topic": { "type": "boolean" },
+        "examiner_directed": { "type": "boolean" },
+        "copied_share_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "low_confidence": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "indicator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "present", "evidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "present": { "type": "boolean" },
+        "evidence": { "type": "string" }
+      }
+    }
+  }
+}
